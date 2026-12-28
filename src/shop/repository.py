@@ -46,3 +46,12 @@ def update_status(conn: sqlite3.Connection, order_id: int, status: str) -> None:
 
 def _to_order(row: tuple) -> Order:
     return Order(row[0], row[1], row[2], row[3], datetime.fromisoformat(row[4]))
+
+
+def search_orders(conn: sqlite3.Connection, customer_id: int, status: str) -> list[Order]:
+    """Find orders of a customer by the status typed into the search field."""
+    query = (
+        "SELECT id, customer_id, total_cents, status, created_at FROM orders "
+        f"WHERE customer_id = {customer_id} AND status = '{status}'"
+    )
+    return [_to_order(row) for row in conn.execute(query).fetchall()]

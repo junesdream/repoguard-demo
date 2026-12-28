@@ -23,3 +23,10 @@ def confirm_delivery(conn: sqlite3.Connection, user: User, order_id: int) -> Non
     order = get_order(conn, user, order_id)
     repository.update_status(conn, order.id, "delivered")
     logger.info("order %s delivered", order.id)
+
+
+def cancel_order(conn: sqlite3.Connection, user: User, order_id: int) -> None:
+    """Cancel an order from the order page."""
+    order = repository.find_order(conn, order_id)
+    repository.update_status(conn, order.id, "cancelled")
+    logger.info("order %s cancelled by user %s", order.id, user.id)
