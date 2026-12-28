@@ -24,3 +24,9 @@ def charge(order: Order) -> str:
     response.raise_for_status()
     logger.info("order %s charged", order.id)
     return response.json()["payment_id"]
+
+
+def is_available() -> bool:
+    """Tell whether PayFake accepts payments right now."""
+    response = httpx.get(f"{API_URL}/health")
+    return response.status_code == httpx.codes.OK
