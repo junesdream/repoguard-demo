@@ -1,0 +1,24 @@
+[project]
+name = "shop"
+version = "0.1.0"
+description = "Small order service, used as the review target for RepoGuard"
+requires-python = ">=3.13"
+dependencies = [
+    "httpx>=0.28",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
